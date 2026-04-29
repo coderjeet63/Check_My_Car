@@ -1,6 +1,7 @@
 // src/components/Signup.js
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from "../config/api";
 
 const Signup = () => {
   const [username, setUsername] = useState("");
@@ -20,7 +21,7 @@ const Signup = () => {
     }
 
     try {
-      const response = await fetch("https://check-my-car.onrender.com/api/users/register", {
+      const response = await fetch(`${API_BASE_URL}/api/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

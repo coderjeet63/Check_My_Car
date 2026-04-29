@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Sidebar from "./sidebar"; // Ensure the correct path for Sidebar
+import { API_BASE_URL } from "../../config/api";
 
 const AdminServices = () => {
   const [services, setServices] = useState([]);
@@ -20,7 +21,7 @@ const AdminServices = () => {
           return;
         }
 
-        const response = await axios.get("https://check-my-car.onrender.com/api/services", {
+        const response = await axios.get(`${API_BASE_URL}/api/services`, {
           headers: {
             Authorization: `Bearer ${token}`, // Include token in the Authorization header
           },
@@ -68,7 +69,7 @@ const AdminServices = () => {
 
       if (editingServiceId) {
         const response = await axios.put(
-          `https://check-my-car.onrender.com/api/services/${editingServiceId}`,
+          `${API_BASE_URL}/api/services/${editingServiceId}`,
           newService,
           config
         );
@@ -81,7 +82,7 @@ const AdminServices = () => {
         alert("Service updated successfully!");
       } else {
         const response = await axios.post(
-          "https://check-my-car.onrender.com/api/services",
+          `${API_BASE_URL}/api/services`,
           newService,
           config
         );
@@ -117,7 +118,7 @@ const AdminServices = () => {
         return;
       }
 
-      await axios.delete(`https://check-my-car.onrender.com/api/services/${serviceId}`, {
+      await axios.delete(`${API_BASE_URL}/api/services/${serviceId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

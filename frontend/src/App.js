@@ -29,6 +29,7 @@ import AdminServices from "./Components/Admin/adminServices";
 import AdminProducts from "./Components/Admin/adminProducts";
 
 import { CartProvider } from "./Components/CartContext";
+import { API_BASE_URL } from "./config/api";
 
 function RequireAuth({ children, isAdmin, isMechanic }) {
   const location = useLocation();
@@ -86,7 +87,7 @@ function App() {
         if (!token) return;
 
         const response = await axios.get(
-          "https://check-my-car.onrender.com/api/users/profile",
+          `${API_BASE_URL}/api/users/profile`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -96,7 +97,7 @@ function App() {
           setUsername(response.data.username);
           if (response.data.profileImage) {
             setProfileImage(
-              `https://check-my-car.onrender.com${response.data.profileImage}`
+              `${API_BASE_URL}${response.data.profileImage}`
             );
           }
         }

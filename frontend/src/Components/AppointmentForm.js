@@ -3,6 +3,7 @@ import axios from "axios";
 import Navbar from "./Navbar";
 import { jwtDecode } from "jwt-decode";
 import FooterSection from "./FooterSection";
+import { API_BASE_URL } from "../config/api";
 
 const AppointmentForm = () => {
   const [formData, setFormData] = useState({
@@ -34,7 +35,7 @@ const AppointmentForm = () => {
         // const decodedToken = jwtDecode(token);
 
         // Include the token in the Authorization header
-        const response = await axios.get("https://check-my-car.onrender.com/api/services", {
+        const response = await axios.get(`${API_BASE_URL}/api/services`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -56,7 +57,7 @@ const AppointmentForm = () => {
   const handleServiceAndDateChange = async () => {
     try {
       const response = await axios.get(
-        `https://check-my-car.onrender.com/api/appointments/check-availability`,
+        `${API_BASE_URL}/api/appointments/check-availability`,
         {
           params: {
             service: formData.service,
@@ -165,7 +166,7 @@ const AppointmentForm = () => {
       });
 
       const res = await axiosInstance.post(
-        "https://check-my-car.onrender.com/api/appointments",
+        `${API_BASE_URL}/api/appointments`,
         appointmentData
       );
       console.log(res.data);

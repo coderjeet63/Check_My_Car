@@ -5,10 +5,13 @@ require("dotenv").config();
 // Database connection URL with the database name
 const dbURI = process.env.MONGO_URI;
 // Connect to MongoDB
-mongoose.connect(dbURI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+if (!dbURI) {
+  console.error("MONGO_URI is not set. Database connection skipped.");
+} else {
+  mongoose.connect(dbURI, { serverSelectionTimeoutMS: 5000 }).catch((err) => {
+    console.error("Initial mongoose connect error:", err.message);
+  });
+}
 
 // Get the default connection
 const db = mongoose.connection;

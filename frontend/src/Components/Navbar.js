@@ -4,6 +4,7 @@ import { FaCartPlus, FaUserCircle, FaBars, FaTimes } from "react-icons/fa";
 import logo1 from "../Assets/logo1.png";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,13 +20,13 @@ const Navbar = () => {
     const fetchUserProfile = async () => {
       try {
         const token = localStorage.getItem("authToken");
-        const res = await axios.get("https://check-my-car.onrender.com/api/users/profile", {
+        const res = await axios.get(`${API_BASE_URL}/api/users/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
         if (res.data.profileImage) {
-          const imageUrl = `https://check-my-car.onrender.com${res.data.profileImage}`;
+          const imageUrl = `${API_BASE_URL}${res.data.profileImage}`;
           setProfileImage(imageUrl);
         }
         setUsername(res.data.username);

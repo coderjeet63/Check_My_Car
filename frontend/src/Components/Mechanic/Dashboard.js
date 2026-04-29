@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { jwtDecode } from "jwt-decode"; // Make sure to import this correctly
 import Sidebar from "../Admin/sidebar";
+import { API_BASE_URL } from "../../config/api";
 
 const MechanicDashboard = () => {
   const [appointments, setAppointments] = useState([]);
@@ -21,7 +22,7 @@ const MechanicDashboard = () => {
         console.log("Fetching appointments for mechanic:", mechanicId);
 
         const response = await axios.get(
-          `https://check-my-car.onrender.com/api/appointments/mechanic/${mechanicId}`,
+          `${API_BASE_URL}/api/appointments/mechanic/${mechanicId}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -43,7 +44,7 @@ const MechanicDashboard = () => {
       const token = localStorage.getItem("authToken");
 
       await axios.put(
-        `https://check-my-car.onrender.com/api/appointments/${appointmentId}/update-status`,
+        `${API_BASE_URL}/api/appointments/${appointmentId}/update-status`,
         { status: newStatus },
         {
           headers: { Authorization: `Bearer ${token}` },

@@ -10,6 +10,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "./Navbar";
 import { useCart } from "./CartContext";
+import { API_BASE_URL } from "../config/api";
 
 const stripePromise = loadStripe(
   "pk_test_51PjymZP5js6yvb4Qp17scldQD7dhSU0o9JHxwWvxReY14Xh6uDN80EjJTO4kT605buQsFqSDgbmZEA6v7S4GushX00kQBjl49q"
@@ -43,7 +44,7 @@ const CheckoutForm = () => {
 
     try {
       const response = await axios.post(
-        "https://check-my-car.onrender.com/api/create-payment-intent",
+        `${API_BASE_URL}/api/create-payment-intent`,
         {
           amount: totalAmount * 100,
         }
@@ -89,7 +90,7 @@ const CheckoutForm = () => {
 
           try {
             const orderResponse = await axios.post(
-              "https://check-my-car.onrender.com/api/orders",
+              `${API_BASE_URL}/api/orders`,
               orderData,
               {
                 headers: {

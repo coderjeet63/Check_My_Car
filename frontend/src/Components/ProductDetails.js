@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "./CartContext"; // Correct import
 import Navbar from "./Navbar";
 import FooterSection from "./FooterSection";
+import { API_BASE_URL } from "../config/api";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -15,7 +16,7 @@ const ProductDetails = () => {
     const fetchProduct = async () => {
       try {
         const response = await fetch(
-          `https://check-my-car.onrender.com/api/products/${id}`
+          `${API_BASE_URL}/api/products/${id}`
         );
         const data = await response.json();
         setProduct(data);
@@ -49,7 +50,7 @@ const ProductDetails = () => {
           {/* Left Side - Product Image */}
           <div className="w-full md:w-1/2">
             <img
-              src={`https://check-my-car.onrender.com${product.image}`}
+              src={`${API_BASE_URL}${product.image}`}
               alt={product.title}
               className="object-cover mx-auto"
               style={{ maxWidth: "100%", height: "auto" }}
