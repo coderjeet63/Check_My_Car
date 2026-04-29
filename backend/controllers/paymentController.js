@@ -1,10 +1,16 @@
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? require('stripe')(process.env.STRIPE_SECRET_KEY)
+  : null;
 
 const createPaymentIntent = async (req, res) => {
   const { amount } = req.body;
   console.log(`Received request to create payment intent with amount: ${amount}`);
 
   try {
+    if (!stripe) {
+      return res.status(503).json({ error: 'Payment service is not configured' });
+    }
+
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
       currency: 'usd',
@@ -18,4 +24,3 @@ const createPaymentIntent = async (req, res) => {
 };
 
 module.exports = { createPaymentIntent };
-

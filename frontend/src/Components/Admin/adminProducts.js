@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Sidebar from "./sidebar";
+import { API_BASE_URL } from "../../config/api";
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
@@ -19,7 +20,7 @@ const AdminProducts = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get("https://check-my-car.onrender.com/api/products");
+      const response = await axios.get(`${API_BASE_URL}/api/products`);
       setProducts(response.data);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -50,7 +51,7 @@ const AdminProducts = () => {
       if (editMode) {
         // Update existing product
         await axios.put(
-          `https://check-my-car.onrender.com/api/products/${editingProductId}`,
+          `${API_BASE_URL}/api/products/${editingProductId}`,
           formDataToSend,
           {
             headers: {
@@ -60,7 +61,7 @@ const AdminProducts = () => {
         );
       } else {
         // Create new product
-        await axios.post("https://check-my-car.onrender.com/api/products", formDataToSend, {
+        await axios.post(`${API_BASE_URL}/api/products`, formDataToSend, {
           headers: {
             "Content-Type": "multipart/form-data",
           },
@@ -86,7 +87,7 @@ const AdminProducts = () => {
 
   const handleDeleteProduct = async (productId) => {
     try {
-      await axios.delete(`https://check-my-car.onrender.com/api/products/${productId}`);
+      await axios.delete(`${API_BASE_URL}/api/products/${productId}`);
       fetchProducts();
     } catch (error) {
       console.error("Error deleting product:", error);

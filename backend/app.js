@@ -4,7 +4,9 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const bodyParser = require("body-parser");
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? require("stripe")(process.env.STRIPE_SECRET_KEY)
+  : null;
 const app = express();
 const db = require("./conn/conn"); // Import your database connection file
 
@@ -25,10 +27,10 @@ app.use((req, res, next) => {
 // ### CORRECT CORS SETUP ###
 // ==========================================================
 // Woh saare URLs jinko aap permission dena chahte hain
-const allowedOrigins = [
-  'http://localhost:3001', // Common local port for React
-  'https://check-my-car-frontend.onrender.com' // Aapka live frontend
-];
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "http://localhost:3000,http://localhost:3001")
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const corsOptions = {
   origin: function (origin, callback) {
@@ -77,6 +79,10 @@ app.use("/api/services", serviceRoutes);
 app.post("/api/create-payment-intent", async (req, res) => {
   const { amount } = req.body;
   try {
+    if (!stripe) {
+      return res.status(503).send({ error: "Payment service is not configured" });
+    }
+
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
       currency: "usd",
@@ -94,7 +100,11 @@ app.use((err, req, res, next) => {
 });
 
 // Start the server
-const PORT = process.env.PORT;
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
+if (require.main === module) {
+  const PORT = process.env.PORT || 3001;
+  app.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
+  });
+}
+
+module.exports = app;

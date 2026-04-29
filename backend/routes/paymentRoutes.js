@@ -1,12 +1,18 @@
 // src/routes/paymentRoutes.js
 const express = require('express');
 const router = express.Router();
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY); // Use the secret key from the .env file
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? require('stripe')(process.env.STRIPE_SECRET_KEY)
+  : null;
 
 router.post('/create-payment-intent', async (req, res) => {
   const { amount } = req.body;
 
   try {
+    if (!stripe) {
+      return res.status(503).send({ error: 'Payment service is not configured' });
+    }
+
     console.log(`Creating payment intent for amount: ${amount}`);
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
@@ -21,4 +27,3 @@ router.post('/create-payment-intent', async (req, res) => {
 });
 
 module.exports = router;
-

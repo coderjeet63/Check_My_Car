@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Sidebar from "./sidebar"; // Import the Sidebar component
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 
 const Dashboard = () => {
   const [userCount, setUserCount] = useState(0);
@@ -18,13 +19,13 @@ const Dashboard = () => {
 
         const [usersResponse, appointmentsResponse, ordersResponse] =
           await Promise.all([
-            axios.get("https://check-my-car.onrender.com/api/users", {
+            axios.get(`${API_BASE_URL}/api/users`, {
               headers: { Authorization: `Bearer ${token}` },
             }),
-            axios.get("https://check-my-car.onrender.com/api/appointments", {
+            axios.get(`${API_BASE_URL}/api/appointments`, {
               headers: { Authorization: `Bearer ${token}` },
             }),
-            axios.get("https://check-my-car.onrender.com/api/orders", {
+            axios.get(`${API_BASE_URL}/api/orders`, {
               headers: { Authorization: `Bearer ${token}` },
             }),
           ]);

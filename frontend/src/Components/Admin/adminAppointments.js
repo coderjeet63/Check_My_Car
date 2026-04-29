@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar"; // Import the Sidebar component
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api";
 
 const AdminAppointments = () => {
   const [appointments, setAppointments] = useState([]);
@@ -13,10 +14,10 @@ const AdminAppointments = () => {
         const token = localStorage.getItem("authToken");
 
         const [appointmentsResponse, mechanicsResponse] = await Promise.all([
-          axios.get("https://check-my-car.onrender.com/api/appointments", {
+          axios.get(`${API_BASE_URL}/api/appointments`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get("https://check-my-car.onrender.com/api/users", {
+          axios.get(`${API_BASE_URL}/api/users`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
@@ -55,7 +56,7 @@ const AdminAppointments = () => {
 
       const token = localStorage.getItem("authToken");
       const response = await axios.put(
-        `https://check-my-car.onrender.com/api/appointments/${appointmentId}/assign`,
+        `${API_BASE_URL}/api/appointments/${appointmentId}/assign`,
         { mechanicId },
         {
           headers: { Authorization: `Bearer ${token}` },

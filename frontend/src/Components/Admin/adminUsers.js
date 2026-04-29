@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar"; // Import the Sidebar component
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api";
 
 const AdminUsers = () => {
   const [users, setUsers] = useState([]);
@@ -14,7 +15,7 @@ const AdminUsers = () => {
           return;
         }
 
-        const response = await axios.get("https://check-my-car.onrender.com/api/users", {
+        const response = await axios.get(`${API_BASE_URL}/api/users`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -33,7 +34,7 @@ const AdminUsers = () => {
   const handleRoleChange = async (userId, isAdmin, isMechanic) => {
     try {
       const response = await axios.post(
-        "https://check-my-car.onrender.com/api/users/updateRole",
+        `${API_BASE_URL}/api/users/updateRole`,
         {
           userId,
           isAdmin,

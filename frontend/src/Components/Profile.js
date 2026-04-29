@@ -3,6 +3,7 @@ import axios from "axios";
 import Navbar from "./Navbar";
 import { useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
+import { API_BASE_URL } from "../config/api";
 
 const Profile = ({ onProfileImageUpdate }) => {
   const [user, setUser] = useState(null);
@@ -25,13 +26,13 @@ const Profile = ({ onProfileImageUpdate }) => {
           return;
         }
 
-        const res = await axios.get("https://check-my-car.onrender.com/api/users/profile", {
+        const res = await axios.get(`${API_BASE_URL}/api/users/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         if (res.data) {
           const imageUrl = res.data.profileImage
-            ? `https://check-my-car.onrender.com${res.data.profileImage}`
+            ? `${API_BASE_URL}${res.data.profileImage}`
             : null;
           setUser(res.data);
           setFormData({
@@ -76,7 +77,7 @@ const Profile = ({ onProfileImageUpdate }) => {
 
     try {
       const res = await axios.put(
-        "https://check-my-car.onrender.com/api/users/profile",
+        `${API_BASE_URL}/api/users/profile`,
         data,
         {
           headers: {
@@ -85,7 +86,7 @@ const Profile = ({ onProfileImageUpdate }) => {
         }
       );
       if (res.data) {
-        const imageUrl = `https://check-my-car.onrender.com${res.data.profileImage}`;
+        const imageUrl = `${API_BASE_URL}${res.data.profileImage}`;
         setUser({ ...res.data, profileImage: imageUrl });
         setFormData({ ...formData, profileImage: imageUrl });
         alert("Profile updated successfully!");
@@ -118,7 +119,7 @@ const Profile = ({ onProfileImageUpdate }) => {
       )
     ) {
       try {
-        await axios.delete("https://check-my-car.onrender.com/api/users/profile", {
+        await axios.delete(`${API_BASE_URL}/api/users/profile`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
           },

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import Navbar from './Navbar';
 import FooterSection from './FooterSection';
+import { API_BASE_URL } from "../config/api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -20,7 +21,7 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://check-my-car.onrender.com/api/contact', formData);
+      const res = await axios.post(`${API_BASE_URL}/api/contact`, formData);
       if (res.data.success) {
         setMessage('Your message has been sent successfully!');
         setFormData({ name: '', email: '', message: '' });

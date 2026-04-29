@@ -7,6 +7,7 @@ import FooterSection from "./FooterSection";
 import ProductCard from "./ProductCard";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "./CartContext";
+import { API_BASE_URL } from "../config/api";
 
 const HomePage = () => {
   const { handleAddToCart } = useCart();
@@ -16,7 +17,7 @@ const HomePage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch("https://check-my-car.onrender.com/api/products");
+        const response = await fetch(`${API_BASE_URL}/api/products`);
         const data = await response.json();
         setFeaturedProducts(data.slice(0, 4)); // Get the first four products
       } catch (error) {
@@ -49,7 +50,7 @@ const HomePage = () => {
               id={product._id}
               title={product.title}
               price={product.price}
-              image={`https://check-my-car.onrender.com${product.image}`} // Correctly referencing the image path
+              image={`${API_BASE_URL}${product.image}`} // Correctly referencing the image path
               onAddToCart={() => onAddToCart(product)}
             />
           ))}

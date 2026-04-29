@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Sidebar from "./sidebar"; // Import the Sidebar component
+import { API_BASE_URL } from "../../config/api";
 
 const AdminOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -16,7 +17,7 @@ const AdminOrders = () => {
           return;
         }
 
-        const response = await axios.get("https://check-my-car.onrender.com/api/orders", {
+        const response = await axios.get(`${API_BASE_URL}/api/orders`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -35,7 +36,7 @@ const AdminOrders = () => {
     try {
       const token = localStorage.getItem("authToken");
       const response = await axios.put(
-        `https://check-my-car.onrender.com/api/orders/${orderId}`,
+        `${API_BASE_URL}/api/orders/${orderId}`,
         { status: newStatus },
         {
           headers: {
@@ -58,7 +59,7 @@ const AdminOrders = () => {
   const handleDeleteOrder = async (orderId) => {
     try {
       const token = localStorage.getItem("authToken");
-      await axios.delete(`https://check-my-car.onrender.com/api/orders/${orderId}`, {
+      await axios.delete(`${API_BASE_URL}/api/orders/${orderId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
